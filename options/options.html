@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Opciones – Respira IA - Coach Emocional</title>
+    <style>
+        body {
+            font-family: system-ui;
+            padding: 16px;
+            max-width: 720px
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Configuración</h2>
+    <h3>IBM Watson NLU</h3>
+    <p>Plan Lite (gratis). Pega tu <b>API Key</b> y <b>URL</b> del servicio.</p>
+    <label>API Key<br><input id="ibmKey" type="password" style="width:100%"></label><br><br>
+    <label>URL (p. ej. https://api.us-south.natural-language-understanding.watson.cloud.ibm.com)<br>
+        <input id="ibmUrl" type="text" style="width:100%">
+    </label>
+
+    <h3 style="margin-top:20px">Gemini (Recomendaciones)</h3>
+    <label>API Key<br><input id="gemKey" type="password" style="width:100%"></label><br>
+
+    <h3 style="margin-top:20px">Privacidad</h3>
+    <label><input id="anon" type="checkbox" checked> Anonimizar texto antes de enviar</label><br>
+    <label><input id="coach" type="checkbox" checked> Pedir recomendaciones a Gemini</label>
+
+    <div style="margin-top:16px">
+        <button id="save">Guardar</button>
+        <span id="status" style="margin-left:8px;color:green"></span>
+    </div>
+
+    <script src="options.js"></script>
+</body>
+
+</html>

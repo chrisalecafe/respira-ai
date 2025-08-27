@@ -1,0 +1,62 @@
+{
+    "manifest_version": 3,
+    "name": "Respira IA - Coach Emocional para Chats",
+    "version": "0.2.0",
+    "description": "Analiza sentimiento/emociones en chats web y sugiere cómo responder y regular emociones.",
+    "action": {
+        "default_title": "Respira IA - Coach Emocional",
+        "default_popup": "popup/popup.html"
+    },
+    "web_accessible_resources": [
+        {
+            "resources": [
+                "content/respiraIA.png"
+            ],
+            "matches": [
+                "<all_urls>"
+            ]
+        }
+    ],
+    "icons": {
+        "16": "content/respiraIA.png",
+        "32": "content/respiraIA.png",
+        "48": "content/respiraIA.png",
+        "128": "content/respiraIA.png"
+    },
+    "options_page": "options/options.html",
+    "background": {
+        "service_worker": "service_worker.js",
+        "type": "module"
+    },
+    "permissions": [
+        "activeTab",
+        "scripting",
+        "storage"
+    ],
+    "host_permissions": [
+        "https://web.whatsapp.com/*",
+        "https://app.slack.com/*",
+        "https://teams.microsoft.com/*",
+        "https://chat.google.com/*",
+        "https://mail.google.com/*",
+        "https://chat.openai.com/*",
+        "https://chatgpt.com/*",
+        "https://*.natural-language-understanding.watson.cloud.ibm.com/*",
+        "https://generativelanguage.googleapis.com/*"
+    ],
+    "content_scripts": [
+        {
+            "matches": [
+                "<all_urls>"
+            ],
+            "js": [
+                "content/content.js",
+                "content/ui.js"
+            ],
+            "css": [
+                "styles.css"
+            ],
+            "run_at": "document_idle"
+        }
+    ]
+}
